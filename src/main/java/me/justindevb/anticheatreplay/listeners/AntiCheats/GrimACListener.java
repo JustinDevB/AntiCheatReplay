@@ -89,41 +89,12 @@ public class GrimACListener extends ListenerBase {
     }
 
 
- /*   public void onFlag(FlagEvent event) {
-        System.out.println("FlagEvent");
-        Player p = Bukkit.getPlayer(event.getPlayer().getUniqueId());
-
-        if (alertList.contains(p.getUniqueId()))
-            return;
-
-        alertList.add(p.getUniqueId());
-
-        startRecording(p, getReplayName(p, event.getCheck().getCheckName()));
-
-    }
-
-*/
-
-  /*  public void onCommand(CommandExecuteEvent event) {
-        System.out.println("CommandExec");
-        if (!parseCommand(event.getCommand()))
-            return;
-
-        final Player p = Bukkit.getPlayer(event.getPlayer().getUniqueId());
-
-        if (!punishList.contains(p.getUniqueId()))
-            punishList.add(p.getUniqueId());
-    }
-
-   */
-
     /**
      * Check if CommandExecute returns a command that should save a recording
      * @param command
      * @return
      */
     private boolean parseCommand(String command) {
-        System.out.println(command);
         command = command.toLowerCase();
         String[] parts = command.split(" ");
         for (String commands : punishCommands) {

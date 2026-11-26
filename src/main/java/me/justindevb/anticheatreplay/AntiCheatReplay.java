@@ -153,25 +153,33 @@ public class AntiCheatReplay extends JavaPlugin {
     }
 
     public void reloadReplayConfig() {
-        if (activeListeners.isEmpty())
-            KauriAPI.INSTANCE.unregisterEvents(this);
-        else {
-            for (ListenerBase value : activeListeners.values()) {
-                if (value instanceof Listener) {
-                    HandlerList.unregisterAll((Listener) value);
+        KauriAPI.INSTANCE.unregisterEvents(this);
+
+        for (ListenerBase value : activeListeners.values()) {
+            try {
+                if (value instanceof Listener listener) {
+                    HandlerList.unregisterAll(listener);
                 }
 
                 value.disinit();
+            } catch (Exception e) {
+                log("Failed to properly unregister listener: " + e.getMessage(), true);
+                e.printStackTrace();
             }
         }
-        this.activeListeners.clear();
-        this.activeRecordings.clear();
-        this.alertList.clear();
-        this.punishList.clear();
-        this.activeRecordingSources.clear();
+
+        activeListeners.clear();
+
+        activeRecordings.clear();
+        alertList.clear();
+        punishList.clear();
+        activeRecordingSources.clear();
+
         reloadConfig();
         findCompatAntiCheat();
+
         new Messages();
+
         log("Reloaded Messages.yml", false);
         log("Reloaded config.yml", false);
     }
