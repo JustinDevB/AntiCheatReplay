@@ -98,7 +98,6 @@ public class ReportCommand extends ListenerBase implements CommandExecutor {
         }
 
         reportPlayer(p, target, reason, replayName);
-    reportPlayer(p, target, reason, replayName);
 
         p.sendMessage(ChatColor.DARK_GREEN + Messages.REPORT_SUBMITTED);
 
